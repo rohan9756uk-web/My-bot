@@ -6,8 +6,8 @@ TOKEN = os.getenv("BOT_TOKEN")
 ADMIN_ID = 7542845916
 bot = telebot.TeleBot(TOKEN)
 
-PUBLIC = "https://t.me/+eK2r8L5L1V1kOWU1"
-PRIVATE = "https://t.me/+kGZB2LhXk9xkM2U9"
+PUBLIC = "https://t.me/cricket_scoreline"
+PRIVATE = "https://t.me/+GUtcQs6mNjNiYjI9"
 
 latest_video = None
 
