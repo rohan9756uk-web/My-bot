@@ -25,7 +25,7 @@ async def check(update: Update, context: ContextTypes.DEFAULT_TYPE):
         await q.message.reply_text("Ho gaya be! Join done. Ye lo video 👇")
         await q.message.reply_video(latest_video)
     else:
-        await q.message.reply_text("Join ho gaya! Abhi admin ne koi video nahi dali hai. Jaise hi dalega, tujhe mil jayegi.")
+        await q.message.reply_text("Join ho gaya! Abhi admin ne koi video nahi dali hai.")
 
 async def save_video(update: Update, context: ContextTypes.DEFAULT_TYPE):
     global latest_video
@@ -34,12 +34,11 @@ async def save_video(update: Update, context: ContextTypes.DEFAULT_TYPE):
     if update.message.video:
         latest_video = update.message.video.file_id
         await update.message.reply_text("Ho gaya! Video save ho gayi. Ab jo bhi join karega usko yehi video dikhegi.")
-    elif update.message.photo:
-        latest_video = None
-        await update.message.reply_text("Photo ke liye abhi video wala hi rakha hai, video bhej.")
 
-app = Application.builder().token(TOKEN).build()
-app.add_handler(CommandHandler("start", start))
-app.add_handler(CallbackQueryHandler(check, pattern="check"))
-app.add_handler(MessageHandler(filters.VIDEO, save_video))
-app.run_polling()
+if __name__ == "__main__":
+    app = Application.builder().token(TOKEN).build()
+    app.add_handler(CommandHandler("start", start))
+    app.add_handler(CallbackQueryHandler(check, pattern="check"))
+    app.add_handler(MessageHandler(filters.VIDEO, save_video))
+    print("Bot polling started...")
+    app.run_polling()
