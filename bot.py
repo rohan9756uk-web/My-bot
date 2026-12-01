@@ -9,9 +9,6 @@ bot = telebot.TeleBot(TOKEN)
 PUBLIC_LINK = "https://t.me/cricket_scoreline"
 PRIVATE_LINK = "https://t.me/+GUtcQs6mNjNiYjI9"
 
-PUBLIC_ID = -1002337302754
-PRIVATE_ID = -1003032133499
-
 latest_video = None
 
 def is_joined(user_id, chat_id):
