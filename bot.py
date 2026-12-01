@@ -12,20 +12,20 @@ from telegram.ext import (
 from telegram.error import TelegramError
 
 TOKEN = os.environ.get("TOKEN", "YAHAN_APNA_BOT_TOKEN_DALEIN")
-ADMIN_IDS = {123456789}  # Apna numeric Telegram User ID dalein
+ADMIN_IDS = {7542845916}  # Apna numeric Telegram User ID dalein
 AUTO_DELETE_SECONDS = 30 * 60  # 30 minutes
 
 # 1 Public + 1 Private channel config
 CHANNELS = [
     {
         "name": "Public Channel",
-        "chat_id": "@aapka_public_channel",
-        "url": "https://t.me/aapka_public_channel",
+        "chat_id": "1003032133499",
+        "url": "@cricket_scoreline",
     },
     {
         "name": "Private Channel",
-        "chat_id": -1001234567890,  # Apne private channel ki numeric ID dalein
-        "url": "https://t.me/+AbCdEfGhIjKlMnOp",  # Apni private invite link dalein
+        "chat_id": -1002337302754,  # Apne private channel ki numeric ID dalein
+        "url": "https://t.me/+rM5wn8wdXZIyNDA1",  # Apni private invite link dalein
     },
 ]
 
