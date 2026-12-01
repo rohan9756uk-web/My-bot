@@ -1,44 +1,40 @@
 import os
-from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
-from telegram.ext import Application, CommandHandler, CallbackQueryHandler, MessageHandler, filters, ContextTypes
+import telebot
+from telebot.types import InlineKeyboardMarkup, InlineKeyboardButton
 
 TOKEN = os.getenv("BOT_TOKEN")
 ADMIN_ID = 7542845916
+bot = telebot.TeleBot(TOKEN)
 
 PUBLIC = "https://t.me/+eK2r8L5L1V1kOWU1"
 PRIVATE = "https://t.me/+kGZB2LhXk9xkM2U9"
 
 latest_video = None
 
-async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    keyboard = [
-        [InlineKeyboardButton("📢 Public Channel Join Karo", url=PUBLIC)],
-        [InlineKeyboardButton("🔒 Private Channel Join Karo", url=PRIVATE)],
-        [InlineKeyboardButton("✅ Maine Join Kar Liya", callback_data="check")]
-    ]
-    await update.message.reply_text("Pehle dono channel join karo, fir video milegi 👇", reply_markup=InlineKeyboardMarkup(keyboard))
+@bot.message_handler(commands=['start'])
+def start(message):
+    markup = InlineKeyboardMarkup()
+    markup.add(InlineKeyboardButton("📢 Public Channel Join Karo", url=PUBLIC))
+    markup.add(InlineKeyboardButton("🔒 Private Channel Join Karo", url=PRIVATE))
+    markup.add(InlineKeyboardButton("✅ Maine Join Kar Liya", callback_data="check"))
+    bot.send_message(message.chat.id, "Pehle dono channel join karo, fir video milegi 👇", reply_markup=markup)
 
-async def check(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    q = update.callback_query
-    await q.answer()
+@bot.callback_query_handler(func=lambda call: call.data == "check")
+def check(call):
     if latest_video:
-        await q.message.reply_text("Ho gaya be! Join done. Ye lo video 👇")
-        await q.message.reply_video(latest_video)
+        bot.send_message(call.message.chat.id, "Ho gaya be! Join done. Ye lo video 👇")
+        bot.send_video(call.message.chat.id, latest_video)
     else:
-        await q.message.reply_text("Join ho gaya! Abhi admin ne koi video nahi dali hai.")
+        bot.send_message(call.message.chat.id, "Join ho gaya! Abhi admin ne koi video nahi dali hai.")
+    bot.answer_callback_query(call.id)
 
-async def save_video(update: Update, context: ContextTypes.DEFAULT_TYPE):
+@bot.message_handler(content_types=['video'])
+def save_video(message):
     global latest_video
-    if update.effective_user.id != ADMIN_ID:
+    if message.from_user.id != ADMIN_ID:
         return
-    if update.message.video:
-        latest_video = update.message.video.file_id
-        await update.message.reply_text("Ho gaya! Video save ho gayi. Ab jo bhi join karega usko yehi video dikhegi.")
+    latest_video = message.video.file_id
+    bot.send_message(message.chat.id, "Ho gaya! Video save ho gayi. Ab jo bhi join karega usko yehi video dikhegi.")
 
-if __name__ == "__main__":
-    app = Application.builder().token(TOKEN).build()
-    app.add_handler(CommandHandler("start", start))
-    app.add_handler(CallbackQueryHandler(check, pattern="check"))
-    app.add_handler(MessageHandler(filters.VIDEO, save_video))
-    print("Bot polling started...")
-    app.run_polling()
+print("Bot polling started...")
+bot.infinity_polling()
